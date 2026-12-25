@@ -1,0 +1,33 @@
+name: Share a Citizen Sleeper 2 Game Pass save
+description: Help add Citizen Sleeper 2 by sharing a save from the PC Game Pass version.
+title: "Citizen Sleeper 2 Game Pass save"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. **Anything you attach here is public.**
+
+        1. On the PC you played on, press Win+R and open `%LOCALAPPDATA%\Packages\SurpriseAttackPtyLtd.CitizenSleeper2StarwardVector_8k24hnfn3vvj0\SystemAppData\wgs`
+        2. Open the folder with the long name that has an underscore in it. That name includes your Xbox ID, so don't zip this folder or share its name.
+        3. Inside is another folder with a long name and no underscore. Right-click that one, zip it, and attach the zip below.
+  - type: textarea
+    id: save
+    attributes:
+      label: Your save
+      description: Drag the zip into this box.
+    validations:
+      required: true
+  - type: textarea
+    id: progress
+    attributes:
+      label: Where are you in the game?
+      description: Your class, the cycle you're on and how many save slots you have. It helps check that the conversion is right.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I zipped the inner folder, not `wgs` or the folder with my Xbox ID.
+          required: true
+        - label: I'm OK with this save being public and used to build and test the converter.
+          required: true

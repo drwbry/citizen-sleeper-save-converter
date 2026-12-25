@@ -10,7 +10,11 @@ I played this on Game Pass, bought it on Steam later, and wanted my old Sleeper 
 
 It worked for me: one save, one slot, on Windows. The game loaded it, saved over it and loaded it again. Saves with two or three slots should convert, but I haven't tried one in the game. If you do, please open an issue and say how it went.
 
-It only handles the first game, and only in this direction. Citizen Sleeper 2 is not supported.
+It only handles the first game, and only in this direction.
+
+## Wanted: a Citizen Sleeper 2 save
+
+I'd like to add Citizen Sleeper 2, but I only have it on Steam. I need a save from the PC Game Pass version to see how it's stored. If you have one, [share it here](https://github.com/drwbry/citizen-sleeper-save-converter/issues/new?template=citizen-sleeper-2-save.yml). The form shows which folder to zip so you don't post your Xbox ID. I can't promise it will work out, but without a save I can't start.
 
 ## How to use it
 
