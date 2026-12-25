@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citizen Sleeper save converter: Game Pass to Steam</title>
+<meta name="description" content="Move your Citizen Sleeper save from PC Game Pass to Steam. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --bg: #0d1416; --line: #35464a; --text: #e4ebea; --dim: #a3b3b2; --hot: #ff9a1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 .75rem; text-wrap: balance; }
+  h2 { font-size: 1.2rem; margin: 2.75rem 0 .5rem; }
+  p { margin: .6rem 0; } .dim { color: var(--dim); }
+  a { color: var(--hot); }
+  li { margin: .5rem 0; } ol, ul { padding-left: 1.4rem; }
+  code { font: .86em ui-monospace, Consolas, monospace; background: #19262a; padding: .15em .35em; overflow-wrap: anywhere; }
+  .path { display: flex; gap: .5rem; align-items: stretch; margin: .5rem 0; }
+  .path code { flex: 1; padding: .6rem .75rem; }
+  button, .pick { font: inherit; font-weight: 600; cursor: pointer; border: 1px solid var(--line); background: none; color: var(--text); padding: .45rem .9rem; }
+  button:hover { border-color: var(--text); }
+  .main { background: var(--hot); border-color: var(--hot); color: #1a0f00; padding: .7rem 1.3rem; }
+  .main:hover { background: #ffb04f; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  #drop { border: 1px solid var(--line); padding: 1.5rem; margin: 1rem 0; }
+  #drop.over { border-color: var(--hot); }
+  #out:not(:empty) { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .err { color: #ffb3a6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Move your Citizen Sleeper save from Game Pass to Steam</h1>
+  <p>Copying the files across doesn't work, because the Steam version encrypts its saves. This page converts them for you.</p>
+  <p class="dim">Your save stays on your computer. Nothing is uploaded.</p>
+
+  <h2>1. Copy your Game Pass save</h2>
+  <p>On the PC you played on, press Win+R and paste this:</p>
+  <div class="path"><code>%LOCALAPPDATA%\Packages\SurpriseAttackPtyLtd.CitizenSleeper_8k24hnfn3vvj0\SystemAppData</code><button type="button" data-copy>Copy</button></div>
+  <p>Copy the <code>wgs</code> folder to your desktop. Don't uninstall the Game Pass version yet, because that deletes the original.</p>
+
+  <h2>2. Convert it</h2>
+  <div id="drop">
+    <button type="button" class="main" id="pick">Choose the wgs folder</button>
+    <input type="file" id="folder" webkitdirectory multiple hidden>
+    <p class="dim">Or drag the folder here. Your browser may ask if you want to "upload" it. That's its standard wording for opening a folder.</p>
+    <div id="out" role="status"></div>
+  </div>
+
+  <h2>3. Put it in the Steam version</h2>
+  <ol>
+    <li>Start a new game on Steam, play until it saves, then close the game.</li>
+    <li>Press Win+R and open the Steam save folder:
+      <div class="path"><code>%USERPROFILE%\AppData\LocalLow\Jump Over the Age\Citizen Sleeper</code><button type="button" data-copy>Copy</button></div></li>
+    <li>Make a copy of that whole folder as a backup.</li>
+    <li>Unzip the download and move its files in, replacing the ones there. This overwrites any Steam save in the same slot.</li>
+    <li>Start the game. If Steam reports a cloud conflict, choose the local files.</li>
+  </ol>
+
+  <h2>Before you rely on it</h2>
+  <p>One real save has been moved this way and played in the Steam version. It was a single slot, on Windows. Saves with two or three slots should convert too, but nobody has tried them in the game yet.</p>
+  <p>This is for the first Citizen Sleeper only, not Citizen Sleeper 2.</p>
+  <p>If it fails, put your backup back and <a href="https://github.com/drwbry/citizen-sleeper-save-converter/issues">open an issue</a>. Don't attach your <code>wgs</code> folder, since its name includes your Xbox ID.</p>
+  <p class="dim">Unofficial fan tool, not connected to Jump Over the Age or Fellow Traveller. <a href="https://github.com/drwbry/citizen-sleeper-save-converter">Source on GitHub</a>.</p>
+</main>
+<script src="converter.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const out = $("out"), drop = $("drop");
+  const say = (text, cls) => { const p = document.createElement("p"); p.textContent = text; if (cls) p.className = cls; out.append(p); };
+
+  async function run(files) {
+    out.replaceChildren(); say("Converting...");
+    try {
+      const results = await CSConverter.convert(files);
+      out.replaceChildren();
+      results.forEach((r, n) => {
+        if (results.length > 1) say("Xbox profile " + (n + 1));
+        for (const s of r.slots) {
+          const m = s.description.match(/^([A-Z]+)_(\d+)$/);
+          say("Slot " + s.slot + ": " + (m && m[1] !== "RECOVERED" ? m[1][0] + m[1].slice(1).toLowerCase() + ", cycle " + m[2] : "save found, no label"));
+        }
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "main"; b.textContent = "Download Steam save";
+        b.onclick = () => {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([CSConverter.zip(r.files)], { type: "application/zip" }));
+          a.download = "citizen-sleeper-steam-save" + (results.length > 1 ? "-" + (n + 1) : "") + ".zip";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        };
+        out.append(b);
+      });
+    } catch (e) { out.replaceChildren(); say(e.message, "err"); }
+  }
+  const wrap = (file, path) => ({ path, bytes: async () => new Uint8Array(await file.arrayBuffer()) });
+
+  $("pick").onclick = () => $("folder").click();
+  $("folder").onchange = (e) => {
+    const files = [...e.target.files].map((f) => wrap(f, f.webkitRelativePath || f.name));
+    e.target.value = "";
+    if (files.length) run(files);
+  };
+
+  async function walk(entry, path) {
+    if (entry.isFile) return [wrap(await new Promise((ok, no) => entry.file(ok, no)), path + entry.name)];
+    const reader = entry.createReader(), all = [];
+    for (;;) {
+      const batch = await new Promise((ok, no) => reader.readEntries(ok, no));
+      if (!batch.length) break;
+      for (const e of batch) all.push(...await walk(e, path + entry.name + "/"));
+    }
+    return all;
+  }
+  addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  addEventListener("dragleave", (e) => { if (!e.relatedTarget) drop.classList.remove("over"); });
+  addEventListener("drop", async (e) => {
+    e.preventDefault(); drop.classList.remove("over");
+    const entries = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry()).filter(Boolean);
+    if (!entries.length) return;
+    try { run((await Promise.all(entries.map((x) => walk(x, "")))).flat()); }
+    catch (err) { out.replaceChildren(); say("Couldn't read that folder. Try the button instead.", "err"); }
+  });
+
+  for (const b of document.querySelectorAll("[data-copy]")) b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copied"; }
+    catch (e) { getSelection().selectAllChildren(b.previousElementSibling); b.textContent = "Press Ctrl+C"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 2000);
+  };
+</script>
+</body>
+</html>
