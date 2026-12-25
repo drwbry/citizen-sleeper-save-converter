@@ -53,4 +53,6 @@ They need Node too, and use made-up saves.
 
 Unofficial, and not connected to Jump Over the Age or Fellow Traveller. No game files are included. Thanks to the people who posted sample saves on [XGP-save-extractor #98](https://github.com/Z1ni/XGP-save-extractor/issues/98). Written with help from Claude.
 
+If it saved you a replay, you can [buy me a coffee](https://ko-fi.com/lyrex). The tool is free either way.
+
 MIT license.

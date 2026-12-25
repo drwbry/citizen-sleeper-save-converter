@@ -64,7 +64,7 @@
   <p>One real save has been moved this way and played in the Steam version. It was a single slot, on Windows. Saves with two or three slots should convert too, but nobody has tried them in the game yet.</p>
   <p>This is for the first Citizen Sleeper only, not Citizen Sleeper 2.</p>
   <p>If it fails, put your backup back and <a href="https://github.com/drwbry/citizen-sleeper-save-converter/issues">open an issue</a>. Don't attach your <code>wgs</code> folder, since its name includes your Xbox ID.</p>
-  <p class="dim">Unofficial fan tool, not connected to Jump Over the Age or Fellow Traveller. <a href="https://github.com/drwbry/citizen-sleeper-save-converter">Source on GitHub</a>.</p>
+  <p class="dim">Unofficial fan tool, not connected to Jump Over the Age or Fellow Traveller. <a href="https://github.com/drwbry/citizen-sleeper-save-converter">Source on GitHub</a>. <a href="https://ko-fi.com/lyrex" target="_blank" rel="noopener">Tip me on Ko-fi</a>.</p>
 </main>
 <script src="converter.js"></script>
 <script>
@@ -94,6 +94,11 @@
         };
         out.append(b);
       });
+      const tip = document.createElement("p"), link = document.createElement("a");
+      tip.className = "dim";
+      link.href = "https://ko-fi.com/lyrex"; link.target = "_blank"; link.rel = "noopener"; link.textContent = "buy me a coffee";
+      tip.append("Got your Sleeper back? You can ", link, " if you like.");
+      out.append(tip);
     } catch (e) { out.replaceChildren(); say(e.message, "err"); }
   }
   const wrap = (file, path) => ({ path, bytes: async () => new Uint8Array(await file.arrayBuffer()) });

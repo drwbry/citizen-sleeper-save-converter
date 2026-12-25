@@ -6,4 +6,4 @@ Last updated: 2026-12-25
 - Working: web page and Python script. Automated tests pass, and one real save was confirmed in the Steam version.
 - Untested in the game: saves with more than one slot.
 - Announced on XGP-save-extractor #98. The Steam thread post is drafted and is the owner's to make.
-- Next: add a Ko-fi link once the owner gives the username.
+- Ko-fi link (ko-fi.com/lyrex) is on the page, in the README and in `.github/FUNDING.yml`.
